@@ -749,16 +749,34 @@ body::after {
 .item__body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
+  align-items: center;
   gap: clamp(16px, 2vw, 32px);
-  padding: 8px clamp(4px, 1vw, 14px) 24px;
+  padding: 8px clamp(4px, 1vw, 14px) 20px;
 }
-.item__body-intro p {
+.item__lead {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.item__lead-badge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: rgba(76, 141, 255, 0.08);
+  border: 1px solid rgba(76, 141, 255, 0.2);
+  padding: 3px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  align-self: flex-start;
+}
+.item__lead-text {
   color: var(--ink-soft);
-  font-size: 15px;
-  line-height: 1.7;
+  font-size: 14.5px;
+  line-height: 1.55;
   max-width: 68ch;
-  margin-bottom: 18px;
 }
 .item__specs {
   display: flex;
@@ -767,11 +785,11 @@ body::after {
 }
 .item__specs li {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9.5px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
-  padding: 6px 12px;
+  padding: 5px 11px;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.02);
@@ -1611,54 +1629,78 @@ body::after {
 }
 
 /* ==========================================================================
-   Inquiry bar — highlighted WhatsApp CTA
+   Inquiry bar — luxury compact floating pill
    ========================================================================== */
-@keyframes inquiry-glow {
-  0%, 100% { box-shadow: 0 6px 30px rgba(37, 211, 102, 0.25); }
-  50% { box-shadow: 0 6px 40px rgba(37, 211, 102, 0.50); }
-}
 .inquiry-bar {
   position: fixed;
   left: 50%;
   bottom: 24px;
   z-index: 150;
   transform: translate(-50%, 140%);
-  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
 }
-.inquiry-bar.is-visible { transform: translate(-50%, 0); }
+.inquiry-bar.is-visible {
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
 .inquiry-bar__btn {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   color: #fff;
-  background: #25D366;
-  border: none;
+  background: rgba(15, 18, 28, 0.90);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(37, 211, 102, 0.45);
   border-radius: 999px;
-  padding: 16px 28px;
-  box-shadow: 0 6px 30px rgba(37, 211, 102, 0.35);
-  animation: inquiry-glow 2.5s ease-in-out infinite;
-  transition: transform 0.25s var(--ease-out), background 0.2s;
+  padding: 10px 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45), 0 0 16px rgba(37, 211, 102, 0.18);
+  transition: transform 0.25s var(--ease-out), background 0.2s, border-color 0.2s, box-shadow 0.25s;
   cursor: pointer;
+  white-space: nowrap;
 }
 .inquiry-bar__btn:hover {
-  background: #1ebe5b;
+  background: rgba(20, 25, 38, 0.96);
+  border-color: #25D366;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5), 0 0 25px rgba(37, 211, 102, 0.35);
   transform: translateY(-2px);
 }
 .inquiry-bar__btn:active {
   transform: translateY(0);
 }
-.inquiry-bar__btn svg { width: 18px; height: 18px; color: #fff; }
-.inquiry-bar__btn #inquiryCount { color: #fff; font-weight: 700; }
+.inquiry-bar__wa-icon {
+  width: 22px;
+  height: 22px;
+  background: #25D366;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.inquiry-bar__wa-icon svg { width: 13px; height: 13px; fill: #fff; }
+.inquiry-bar__btn #inquiryCount {
+  color: #fff;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+}
 .inquiry-bar__btn em {
   font-style: normal;
-  color: rgba(255, 255, 255, 0.9);
+  color: #25D366;
+  font-weight: 500;
   transition: color 0.2s;
 }
-.inquiry-bar__btn:hover em { color: #fff; }
+.inquiry-bar__btn:hover em {
+  color: #3bf17e;
+}
 
 /* ==========================================================================
    Enquiry Modal
@@ -2039,17 +2081,33 @@ body::after {
   .contact-card__title { font-size: 1.25rem; }
   .contact-card__desc { font-size: 13.5px; padding-bottom: 18px; }
 
-  /* Inquiry bar */
-  .inquiry-bar { left: 12px; right: 12px; bottom: 14px; transform: translateX(0) translateY(140%); }
-  .inquiry-bar.is-visible { transform: translateX(0) translateY(0); }
-  .inquiry-bar__btn {
-    width: 100%;
-    justify-content: center;
-    padding: 16px 18px;
-    font-size: 13.5px;
-    gap: 10px;
+  /* Inquiry bar — compact centered mobile floating pill */
+  .inquiry-bar {
+    left: 50%;
+    right: auto;
+    bottom: 16px;
+    transform: translate(-50%, 140%);
   }
-  .inquiry-bar__btn svg { width: 18px; height: 18px; }
+  .inquiry-bar.is-visible {
+    transform: translate(-50%, 0);
+  }
+  .inquiry-bar__btn {
+    width: auto;
+    max-width: calc(100vw - 28px);
+    justify-content: center;
+    padding: 9px 14px;
+    font-size: 11px;
+    gap: 8px;
+  }
+  .inquiry-bar__wa-icon {
+    width: 20px;
+    height: 20px;
+  }
+  .inquiry-bar__wa-icon svg { width: 11px; height: 11px; }
+  .inquiry-bar__btn #inquiryCount {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
 
   /* Section spacing */
   .section { padding: 48px 0; }
