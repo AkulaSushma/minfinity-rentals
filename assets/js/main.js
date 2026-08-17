@@ -238,6 +238,17 @@
   var modalWA = $("#modalWhatsApp");
   var modalEmail = $("#modalEmail");
 
+  function formatDateHuman(dStr) {
+    if (!dStr) return "";
+    var parts = dStr.split("-");
+    if (parts.length !== 3) return dStr;
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var d = parseInt(parts[2], 10);
+    var m = months[parseInt(parts[1], 10) - 1] || parts[1];
+    var y = parts[0];
+    return d + " " + m + " " + y;
+  }
+
   function openModal() {
     // Populate equipment tags
     modalEquip.innerHTML = "";
@@ -247,10 +258,35 @@
       tag.textContent = name;
       modalEquip.appendChild(tag);
     });
+
+    // Set today as min date
+    var today = new Date().toISOString().split("T")[0];
+    var startInput = $("#mStartDate");
+    var endInput = $("#mEndDate");
+    if (startInput) {
+      startInput.min = today;
+      if (!startInput.value) startInput.value = today;
+    }
+    if (endInput) {
+      endInput.min = startInput ? startInput.value : today;
+      if (!endInput.value) endInput.value = startInput ? startInput.value : today;
+    }
+
     modal.classList.add("is-open");
     document.body.style.overflow = "hidden";
     // Focus first input
     setTimeout(function () { $("#mName").focus(); }, 100);
+  }
+
+  var startEl = $("#mStartDate");
+  var endEl = $("#mEndDate");
+  if (startEl && endEl) {
+    startEl.addEventListener("change", function () {
+      endEl.min = startEl.value;
+      if (!endEl.value || endEl.value < startEl.value) {
+        endEl.value = startEl.value;
+      }
+    });
   }
 
   function closeModal() {
@@ -258,10 +294,26 @@
     document.body.style.overflow = "";
   }
 
+  function getDatesFormatted() {
+    var s = $("#mStartDate") ? $("#mStartDate").value : "";
+    var e = $("#mEndDate") ? $("#mEndDate").value : "";
+    if (!s) return "";
+    var sHuman = formatDateHuman(s);
+    if (!e || e === s) return sHuman + " (1 Day)";
+    var eHuman = formatDateHuman(e);
+
+    // Calculate duration in days
+    var d1 = new Date(s);
+    var d2 = new Date(e);
+    var diffTime = Math.abs(d2 - d1);
+    var diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
+    return sHuman + " to " + eHuman + " (" + diffDays + " Days)";
+  }
+
   function buildMessage() {
     var name = $("#mName").value.trim();
     var company = $("#mCompany").value.trim();
-    var dates = $("#mDates").value.trim();
+    var shootDates = getDatesFormatted();
     var notes = $("#mNotes").value.trim();
 
     var lines = [];
@@ -269,7 +321,7 @@
     lines.push("");
     if (name) lines.push("Name: " + name);
     if (company) lines.push("Production: " + company);
-    if (dates) lines.push("Shoot Dates: " + dates);
+    if (shootDates) lines.push("Shoot Dates: " + shootDates);
     lines.push("");
     if (inquiry.length > 0) {
       lines.push("Equipment Required:");
@@ -288,9 +340,11 @@
 
   function validateModal() {
     var name = $("#mName").value.trim();
-    var dates = $("#mDates").value.trim();
+    var startD = $("#mStartDate") ? $("#mStartDate").value : "";
+    var endD = $("#mEndDate") ? $("#mEndDate").value : "";
     if (!name) { $("#mName").focus(); return false; }
-    if (!dates) { $("#mDates").focus(); return false; }
+    if (!startD) { if ($("#mStartDate")) $("#mStartDate").focus(); return false; }
+    if (!endD) { if ($("#mEndDate")) $("#mEndDate").focus(); return false; }
     return true;
   }
 

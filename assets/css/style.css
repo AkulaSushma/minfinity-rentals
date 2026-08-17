@@ -747,41 +747,48 @@ body::after {
 }
 
 .item__body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: clamp(16px, 2vw, 32px);
-  padding: 8px clamp(4px, 1vw, 14px) 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  padding: 10px clamp(4px, 1vw, 14px) 24px;
+}
+.item__body-intro {
+  width: 100%;
 }
 .item__lead {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-bottom: 12px;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 14px;
+  width: 100%;
 }
 .item__lead-badge {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 9.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent);
   background: rgba(76, 141, 255, 0.08);
   border: 1px solid rgba(76, 141, 255, 0.2);
-  padding: 3px 8px;
+  padding: 4px 10px;
   border-radius: 4px;
   display: inline-block;
-  align-self: flex-start;
 }
 .item__lead-text {
   color: var(--ink-soft);
-  font-size: 14.5px;
-  line-height: 1.55;
-  max-width: 68ch;
+  font-size: 15px;
+  line-height: 1.6;
+  width: 100%;
+  max-width: 70ch;
 }
 .item__specs {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  width: 100%;
 }
 .item__specs li {
   font-family: var(--font-mono);
@@ -789,7 +796,7 @@ body::after {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
-  padding: 5px 11px;
+  padding: 6px 12px;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.02);
@@ -797,6 +804,7 @@ body::after {
 .item__body-cta {
   display: flex;
   align-items: center;
+  width: 100%;
 }
 
 /* Add-to-inquiry button */
@@ -1823,6 +1831,17 @@ body::after {
   transition: border-color 0.25s;
   resize: vertical;
 }
+.modal__field input[type="date"] {
+  color-scheme: dark;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.modal__field input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.85);
+  cursor: pointer;
+}
 .modal__field input::placeholder,
 .modal__field textarea::placeholder {
   color: var(--faint);
@@ -1876,11 +1895,13 @@ body::after {
     padding: 4px 6px 22px;
   }
   .item__body-intro { width: 100%; }
-  .item__body-intro p {
+  .item__body-intro p,
+  .item__lead-text {
     font-size: 14.5px;
-    line-height: 1.65;
+    line-height: 1.6;
+    width: 100%;
     max-width: 100%;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
   .item__specs {
     display: flex;
