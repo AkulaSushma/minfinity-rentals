@@ -1,0 +1,22 @@
+{
+  "name": "minfinity-rentals",
+  "version": "1.0.0",
+  "description": "minFinity — Professional Camera & Lens Control Rentals (Hyderabad · Mumbai · London)",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "deploy": "vercel --prod"
+  },
+  "keywords": [
+    "arri",
+    "hi-5",
+    "lens-control",
+    "focus-puller",
+    "camera-rentals",
+    "hyderabad",
+    "mumbai",
+    "london"
+  ],
+  "author": "Sampath Kumar",
+  "license": "UNLICENSED"
+}

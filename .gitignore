@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+.npm
+
+# Vercel
+.vercel
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+*.log
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
